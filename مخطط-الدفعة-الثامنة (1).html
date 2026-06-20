@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<!-- skill:chrome -->
+<style>
+/* Credit line — bottom-right */
+.design-ui-credit {
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  font: 11px/1 system-ui, sans-serif;
+  color: rgba(128,128,128,0.5);
+  pointer-events: none;
+  z-index: 2147483647;
+  transition: opacity 0.4s ease;
+  user-select: none;
+  letter-spacing: 0.02em;
+}
+
+/* Hide chrome on touch devices */
+@media (hover: none) {
+  .design-ui-credit { display: none; }
+}
+
+/* Print fixes */
+@media print {
+  * {
+    transition: none !important;
+    animation: none !important;
+    box-shadow: none !important;
+  }
+  body {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .design-ui-credit { display: none !important; }
+}
+
+</style>
+<script>
+(function () {
+    // Chrome UI (hover devices only): credit badge with idle-fade.
+    // Deferred until body exists since the script may run in <head>.
+    function initChromeUI() {
+        if (!matchMedia('(hover: hover)').matches) return;
+
+        var credit = document.createElement('div');
+        credit.className = 'design-ui-credit';
+        credit.setAttribute('aria-hidden', 'true');
+        credit.innerHTML = '\u{1F49C} by ClickUp Brain';
+        document.body.appendChild(credit);
+
+        var timer = null;
+        var fade = function (out) { credit.style.opacity = out ? '0' : ''; };
+        fade(true);
+        var show = function () {
+            fade(false);
+            clearTimeout(timer);
+            timer = setTimeout(function () { fade(true); }, 3000);
+        };
+        document.addEventListener('mousemove', show);
+        show();
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initChromeUI);
+    } else {
+        initChromeUI();
+    }
+})();
+
+</script>
+<!-- /skill:chrome -->
+<!-- skill:libraries -->
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js" integrity="sha384-wHFvAtjmgnkA2PJcMsDaCgdipf7X7YV44X/igbLHpvGiq6T5/PvFKl93grpvtbQT" crossorigin="anonymous"></script>
+<script>document.addEventListener("DOMContentLoaded",()=>lucide.createIcons())</script>
+<!-- /skill:libraries -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الدفعة الثامنة · مخطط متكامل — أكاديمية هوية الجيل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: oklch(0.972 0.013 85);
+    --bg-deep: oklch(0.945 0.018 84);
+    --surface: oklch(0.992 0.007 85);
+    --ink: oklch(0.255 0.028 168);
+    --ink-soft: oklch(0.43 0.026 168);
+    --ink-faint: oklch(0.58 0.02 168);
+    --primary: oklch(0.40 0.062 167);
+    --primary-deep: oklch(0.30 0.05 167);
+    --accent: oklch(0.555 0.142 44);
+    --accent-soft: oklch(0.93 0.04 55);
+    --gold: oklch(0.74 0.105 82);
+    --gold-soft: oklch(0.93 0.05 85);
+    --line: oklch(0.88 0.016 84);
+    --line-soft: oklch(0.915 0.013 84);
+
+    --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px;
+    --s6:32px; --s7:48px; --s8:64px; --s9:96px;
+
+    --ease: cubic-bezier(0.22,1,0.36,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
+    font-weight:400;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    font-optical-sizing:auto;
+  }
+  h1,h2,h3,h4{text-wrap:balance;line-height:1.25}
+  p{text-wrap:pretty}
+  .serif{font-family:"Amiri",serif}
+
+  .wrap{max-width:1120px;margin:0 auto;padding:0 var(--s5)}
+
+  /* ---------- masthead ---------- */
+  .mast{
+    position:relative;
+    background:
+      radial-gradient(120% 90% at 88% -10%, oklch(0.42 0.07 167 / 0.10), transparent 60%),
+      var(--primary-deep);
+    color:oklch(0.96 0.012 85);
+    overflow:hidden;
+  }
+  .mast::after{
+    content:"";position:absolute;inset:0;
+    background-image:
+      repeating-linear-gradient(90deg, oklch(0.96 0.01 85 / 0.04) 0 1px, transparent 1px 64px);
+    pointer-events:none;
+  }
+  .mast .wrap{padding-block:var(--s8) var(--s7);position:relative;z-index:1}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:var(--s2);
+    font-size:0.78rem;font-weight:600;letter-spacing:0.12em;
+    color:var(--gold);text-transform:uppercase;
+    padding:var(--s2) var(--s4);
+    border:1px solid oklch(0.74 0.105 82 / 0.4);
+    border-radius:999px;
+    margin-bottom:var(--s5);
+  }
+  .eyebrow span{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+  .mast h1{
+    font-size:clamp(2.6rem,6.5vw,4.6rem);
+    font-weight:700;font-family:"Amiri",serif;
+    line-height:1.08;margin-bottom:var(--s4);
+  }
+  .mast h1 em{font-style:normal;color:var(--gold)}
+  .mast .lede{
+    max-width:60ch;font-size:clamp(1.05rem,2vw,1.3rem);
+    color:oklch(0.9 0.015 85);font-weight:300;
+  }
+  .mast .meta{
+    display:flex;flex-wrap:wrap;gap:var(--s6);
+    margin-top:var(--s7);padding-top:var(--s5);
+    border-top:1px solid oklch(0.96 0.01 85 / 0.18);
+  }
+  .meta b{display:block;font-family:"Amiri",serif;font-size:1.9rem;color:#fff;line-height:1.1;font-feature-settings:"tnum"}
+  .meta small{font-size:0.82rem;color:oklch(0.85 0.015 85);font-weight:300}
+
+  /* ---------- section scaffolding ---------- */
+  section{padding-block:var(--s8)}
+  .sec-head{display:flex;align-items:baseline;gap:var(--s4);margin-bottom:var(--s6)}
+  .sec-num{
+    font-family:"Amiri",serif;font-size:1.4rem;color:var(--accent);
+    font-weight:700;flex:none;
+    width:44px;height:44px;display:grid;place-items:center;
+    border:1.5px solid var(--accent);border-radius:50%;
+  }
+  .sec-head h2{font-size:clamp(1.7rem,3.5vw,2.4rem);font-weight:700;color:var(--primary-deep)}
+  .sec-head p{color:var(--ink-soft);font-size:0.98rem;margin-top:var(--s1)}
+
+  .lead-line{height:1px;background:var(--line);margin:0}
+
+  /* ---------- name block ---------- */
+  .name-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:var(--s6);align-items:stretch}
+  .name-hero{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:18px;padding:var(--s7);
+    display:flex;flex-direction:column;justify-content:center;
+    position:relative;overflow:hidden;
+  }
+  .name-hero::before{
+    content:"ذُرى";position:absolute;left:-4%;bottom:-22%;
+    font-family:"Amiri",serif;font-size:14rem;font-weight:700;
+    color:oklch(0.40 0.062 167 / 0.05);line-height:1;pointer-events:none;
+  }
+  .name-tag{font-size:0.8rem;color:var(--ink-faint);font-weight:600;letter-spacing:0.06em;margin-bottom:var(--s3)}
+  .name-hero .big{font-family:"Amiri",serif;font-size:clamp(3.5rem,9vw,6rem);font-weight:700;color:var(--primary);line-height:1;position:relative}
+  .name-hero .slogan{font-family:"Amiri",serif;font-size:1.5rem;color:var(--accent);margin-top:var(--s3);position:relative}
+  .name-hero .why{margin-top:var(--s5);color:var(--ink-soft);max-width:46ch;position:relative}
+  .name-hero .arc{
+    margin-top:var(--s5);display:flex;align-items:center;gap:var(--s3);
+    font-size:0.92rem;color:var(--ink-faint);position:relative;flex-wrap:wrap;
+  }
+  .arc .step{padding:var(--s1) var(--s3);border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+  .arc .step.now{border-color:var(--accent);color:var(--accent);font-weight:600}
+  .arc .ar{color:var(--gold);font-weight:700}
+
+  .alts{display:flex;flex-direction:column;gap:var(--s3)}
+  .alt{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:var(--s4) var(--s5);transition:transform .25s var(--ease),border-color .25s var(--ease);
+  }
+  .alt:hover{transform:translateX(-4px);border-color:var(--accent)}
+  .alt .an{font-family:"Amiri",serif;font-size:1.6rem;color:var(--primary-deep);font-weight:700}
+  .alt .ad{font-size:0.86rem;color:var(--ink-soft)}
+  .logo-note{
+    margin-top:var(--s2);background:var(--primary-deep);color:oklch(0.92 0.015 85);
+    border-radius:14px;padding:var(--s5);font-size:0.9rem;line-height:1.7;
+  }
+  .logo-note b{color:var(--gold);font-family:"Amiri",serif;font-size:1.05rem}
+
+  /* ---------- numbers ---------- */
+  .stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4);margin-bottom:var(--s7)}
+  .stat{padding:var(--s5);border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+  .stat .n{font-family:"Amiri",serif;font-size:2.6rem;font-weight:700;color:var(--primary);line-height:1;font-feature-settings:"tnum"}
+  .stat .n .u{font-size:1rem;color:var(--ink-faint);font-family:"IBM Plex Sans Arabic"}
+  .stat .l{font-size:0.88rem;color:var(--ink-soft);margin-top:var(--s2)}
+  .stat.hl{background:var(--accent-soft);border-color:oklch(0.555 0.142 44 / 0.3)}
+  .stat.hl .n{color:var(--accent)}
+
+  .dist{display:grid;grid-template-columns:1.4fr 1fr;gap:var(--s6);align-items:start}
+  .panel-title{font-weight:700;color:var(--primary-deep);font-size:1.1rem;margin-bottom:var(--s4);display:flex;align-items:center;gap:var(--s2)}
+  .panel-title i{width:18px;height:18px;color:var(--accent)}
+
+  .bars{display:flex;flex-direction:column;gap:var(--s4)}
+  .bar-row{display:grid;grid-template-columns:130px 1fr 52px;align-items:center;gap:var(--s3)}
+  .bar-row .nm{font-size:0.92rem;color:var(--ink)}
+  .bar-row .nm small{display:block;color:var(--ink-faint);font-size:0.74rem}
+  .track{height:26px;background:var(--bg-deep);border-radius:7px;overflow:hidden}
+  .fill{height:100%;border-radius:7px;transform-origin:right;animation:grow 1s var(--ease) both}
+  @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .bar-row .v{font-family:"Amiri",serif;font-weight:700;color:var(--primary-deep);text-align:left;font-feature-settings:"tnum"}
+
+  .tier-table{width:100%;border-collapse:collapse;font-size:0.9rem}
+  .tier-table th{
+    text-align:right;font-size:0.74rem;letter-spacing:0.04em;color:var(--ink-faint);
+    font-weight:600;padding:var(--s2) var(--s3);border-bottom:1.5px solid var(--line);
+  }
+  .tier-table td{padding:var(--s3);border-bottom:1px solid var(--line-soft);font-feature-settings:"tnum"}
+  .tier-table .tn{font-weight:600;color:var(--ink)}
+  .tier-table .price{color:var(--accent);font-weight:600}
+  .tier-table tr:last-child td{border-bottom:none}
+  .tier-foot{margin-top:var(--s3);font-size:0.8rem;color:var(--ink-faint)}
+
+  /* ---------- operational ---------- */
+  .ops{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4)}
+  .op{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:var(--s5);display:flex;flex-direction:column;gap:var(--s3);
+    transition:border-color .25s var(--ease),transform .25s var(--ease);
+  }
+  .op:hover{border-color:var(--primary);transform:translateY(-3px)}
+  .op .icon{width:38px;height:38px;border-radius:10px;background:var(--gold-soft);display:grid;place-items:center;color:var(--primary-deep)}
+  .op .icon i{width:20px;height:20px}
+  .op h4{font-size:1.02rem;color:var(--primary-deep)}
+  .op ul{list-style:none;display:flex;flex-direction:column;gap:var(--s2)}
+  .op li{font-size:0.88rem;color:var(--ink-soft);padding-right:var(--s4);position:relative}
+  .op li::before{content:"";position:absolute;right:0;top:0.65em;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+  .op .tag{margin-top:auto;font-size:0.78rem;color:var(--ink-faint);font-weight:600}
+
+  /* ---------- media: timeline ---------- */
+  .media-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6);align-items:start;margin-top:var(--s6)}
+  .timeline{display:flex;flex-direction:column;gap:0;position:relative;padding-right:var(--s5)}
+  .timeline::before{content:"";position:absolute;right:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+  .tl{position:relative;padding:0 0 var(--s5) 0}
+  .tl::before{content:"";position:absolute;right:-25px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+  .tl.done::before{background:var(--accent)}
+  .tl .ph{font-weight:700;color:var(--primary-deep);font-size:1rem}
+  .tl .wk{font-size:0.76rem;color:var(--accent);font-weight:600;letter-spacing:0.04em}
+  .tl .ds{font-size:0.87rem;color:var(--ink-soft);margin-top:var(--s1)}
+
+  /* poster mock */
+  .poster{
+    aspect-ratio:3/4;border-radius:16px;overflow:hidden;position:relative;
+    background:
+      radial-gradient(130% 80% at 50% 0%, oklch(0.46 0.07 167), var(--primary-deep) 70%);
+    color:#fff;padding:var(--s6);display:flex;flex-direction:column;
+    box-shadow:0 24px 60px -28px oklch(0.30 0.05 167 / 0.6);
+  }
+  .poster::after{
+    content:"";position:absolute;inset:0;
+    background-image:repeating-linear-gradient(135deg, oklch(0.96 0.01 85 / 0.03) 0 1px, transparent 1px 22px);
+  }
+  .poster .pt{position:relative;z-index:1;font-size:0.72rem;letter-spacing:0.18em;color:var(--gold);font-weight:600}
+  .poster .pname{position:relative;z-index:1;font-family:"Amiri",serif;font-size:4.2rem;font-weight:700;line-height:1;margin-top:auto;color:#fff}
+  .poster .pslo{position:relative;z-index:1;font-family:"Amiri",serif;font-size:1.35rem;color:var(--gold);margin-top:var(--s2)}
+  .poster .pfoot{position:relative;z-index:1;margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid oklch(0.96 0.01 85 / 0.2);display:flex;justify-content:space-between;font-size:0.74rem;color:oklch(0.88 0.015 85)}
+  .poster .badge{position:absolute;top:var(--s5);left:var(--s5);z-index:1;background:var(--accent);color:#fff;font-size:0.7rem;font-weight:700;padding:var(--s2) var(--s3);border-radius:8px;transform:rotate(-4deg)}
+  .poster-cap{font-size:0.82rem;color:var(--ink-faint);margin-top:var(--s3);text-align:center}
+
+  /* identity swatches */
+  .identity{margin-top:var(--s7)}
+  .swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s3);margin-top:var(--s4)}
+  .sw{border-radius:12px;padding:var(--s4);height:96px;display:flex;flex-direction:column;justify-content:flex-end;font-size:0.74rem;font-weight:600}
+  .sw small{opacity:0.85;font-weight:400;display:block;font-size:0.68rem}
+
+  /* channels */
+  .channels{margin-top:var(--s7)}
+  .ch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--s3);margin-top:var(--s4)}
+  .ch{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);padding:var(--s4) var(--s5);background:var(--surface);border:1px solid var(--line);border-radius:12px}
+  .ch .cn{font-size:0.92rem;color:var(--ink)}
+  .ch .cn small{display:block;color:var(--ink-faint);font-size:0.74rem}
+  .ch .cc{font-family:"Amiri",serif;font-weight:700;color:var(--accent);white-space:nowrap;font-feature-settings:"tnum"}
+  .budget-note{margin-top:var(--s4);display:flex;flex-wrap:wrap;gap:var(--s4);padding:var(--s5);background:var(--primary-deep);border-radius:14px;color:oklch(0.92 0.015 85);font-size:0.88rem;align-items:center;justify-content:space-between}
+  .budget-note .bn b{color:var(--gold);font-family:"Amiri",serif;font-size:1.3rem}
+
+  /* ---------- roadmap 1000 ---------- */
+  .road{background:var(--primary-deep);color:oklch(0.95 0.012 85)}
+  .road .sec-head h2{color:#fff}
+  .road .sec-head p{color:oklch(0.82 0.015 85)}
+  .road .sec-num{border-color:var(--gold);color:var(--gold)}
+  .road .lead-line{background:oklch(0.96 0.01 85 / 0.15)}
+  .growth{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4);margin-bottom:var(--s7)}
+  .gcard{border:1px solid oklch(0.96 0.01 85 / 0.16);border-radius:14px;padding:var(--s5);background:oklch(0.34 0.05 167)}
+  .gcard .gp{font-size:0.78rem;color:var(--gold);font-weight:600;letter-spacing:0.05em}
+  .gcard .gn{font-family:"Amiri",serif;font-size:2.4rem;font-weight:700;color:#fff;line-height:1.1;font-feature-settings:"tnum"}
+  .gcard .gl{font-size:0.86rem;color:oklch(0.84 0.015 85);margin-top:var(--s1)}
+  .pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s4)}
+  .pillar{display:flex;gap:var(--s4);padding:var(--s5);border-radius:14px;background:oklch(0.34 0.05 167 / 0.55);border:1px solid oklch(0.96 0.01 85 / 0.1)}
+  .pillar .pi{flex:none;width:40px;height:40px;border-radius:10px;background:var(--gold);color:var(--primary-deep);display:grid;place-items:center}
+  .pillar .pi i{width:21px;height:21px}
+  .pillar h4{color:#fff;font-size:1.05rem;margin-bottom:var(--s1)}
+  .pillar p{font-size:0.87rem;color:oklch(0.85 0.015 85)}
+
+  /* footer */
+  footer{padding-block:var(--s6);text-align:center;color:var(--ink-faint);font-size:0.82rem}
+  footer .serif{color:var(--primary);font-size:1.1rem}
+
+  @media(max-width:880px){
+    .name-grid,.dist,.media-grid{grid-template-columns:1fr}
+    .stat-row{grid-template-columns:repeat(2,1fr)}
+    .ops{grid-template-columns:1fr 1fr}
+    .growth{grid-template-columns:1fr}
+    .pillars{grid-template-columns:1fr}
+    .swatches{grid-template-columns:repeat(3,1fr)}
+  }
+  @media(max-width:540px){
+    .stat-row,.ops{grid-template-columns:1fr}
+    .bar-row{grid-template-columns:96px 1fr 44px}
+    .swatches{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== MASTHEAD ===== -->
+<header class="mast">
+  <div class="wrap">
+    <span class="eyebrow"><span></span>أكاديمية هوية الجيل · مخطط استراتيجي</span>
+    <h1 class="serif">الدفعة الثامنة<br><em>مخطط متكامل للإطلاق</em></h1>
+    <p class="lede">خطة تشغيلية وإعلامية كاملة: من اسم الدفعة وأعدادها المستهدفة، إلى الاحتياجات التشغيلية وخطة الاستقطاب، وصولًا إلى خارطة النهوض بالأكاديمية نحو 1000 طالب في 2027.</p>
+    <div class="meta">
+      <div><b>350</b><small>هدف التسجيل الجديد</small></div>
+      <div><b>~20</b><small>شعبة دراسية</small></div>
+      <div><b>$115K</b><small>إيراد متوقع</small></div>
+      <div><b>$70K</b><small>صافي الحملة المستهدف</small></div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 1. NAME ===== -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">١</div>
+      <div>
+        <h2>الاسم المقترح للدفعة</h2>
+        <p>امتداد سردي طبيعي لمسيرة الدفعات: نَهج ← مَدارج ← ذُرى</p>
+      </div>
+    </div>
+    <div class="name-grid">
+      <div class="name-hero">
+        <div class="name-tag">الاسم الأول المقترح</div>
+        <div class="big serif">ذُرى</div>
+        <div class="slogan serif">«من المَدارج إلى الذُّرى»</div>
+        <p class="why">بعد أن مهّدت «نهج» الطريق وارتقت «مدارج» بالطالب درجةً درجة، تأتي «ذُرى» لتعلن بلوغ القمم: رسوخٌ في الهوية، وعلوٌّ في العلم والهمّة. اسمٌ يحمل وعدًا بالقمة ويُكمل القصة.</p>
+        <div class="arc">
+          <span class="step">نهج · د٦</span><span class="ar">←</span>
+          <span class="step">مدارج · د٧</span><span class="ar">←</span>
+          <span class="step now">ذُرى · د٨</span>
+        </div>
+      </div>
+      <div class="alts">
+        <div class="name-tag">بدائل قوية</div>
+        <div class="alt"><div class="an serif">رُسوخ</div><div class="ad">«ثباتٌ في زمن التقلّب» — يركّز على رسالة الثبات على الهوية.</div></div>
+        <div class="alt"><div class="an serif">مَنَار</div><div class="ad">«جيلٌ يُضيء الطريق» — رمزية القدوة والإشعاع.</div></div>
+        <div class="alt"><div class="an serif">أعلام الجيل</div><div class="ad">«نصنع أعلامًا لا أتباعًا» — نخبوية ملهمة.</div></div>
+        <div class="logo-note">
+          <b>فكرة الشعار:</b> قمّة جبلية مُجرّدة تتكوّن من ثلاث درجات صاعدة (ترمز للدفعات الثلاث)، يعلوها هلالٌ/نجمة بلون ذهبي، وخطٌّ عربي «ذُرى» بخط الثلث أسفلها. تدرّج من الأخضر العميق إلى الذهبي يوحي بالصعود نحو النور.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="lead-line wrap" style="border:none;height:1px">
+
+<!-- ===== 2. NUMBERS ===== -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">٢</div>
+      <div>
+        <h2>الأعداد المستهدفة</h2>
+        <p>طاقة استيعابية ~400 مقعد · هدف تسجيل 350 طالبًا موزّعين على جميع الفئات</p>
+      </div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat"><div class="n">350<span class="u"> طالب</span></div><div class="l">هدف التسجيل (نمو +52% عن مدارج)</div></div>
+      <div class="stat"><div class="n">~20<span class="u"> شعبة</span></div><div class="l">سقف الشعبة 20 · الحد الأدنى 14</div></div>
+      <div class="stat hl"><div class="n">$330<span class="u"> /طالب</span></div><div class="l">متوسط السعر (الحد الأدنى $325)</div></div>
+      <div class="stat"><div class="n">40<span class="u"> منحة</span></div><div class="l">سقف المنح لأهل غزة والسودان والحالات الصعبة</div></div>
+    </div>
+
+    <div class="dist">
+      <div>
+        <div class="panel-title"><i data-lucide="users"></i> التوزيع على الفئات العمرية</div>
+        <div class="bars">
+          <div class="bar-row">
+            <div class="nm">أشبال / ياقوت<small>9–11 سنة</small></div>
+            <div class="track"><div class="fill" style="width:100%;background:var(--primary)"></div></div>
+            <div class="v">95</div>
+          </div>
+          <div class="bar-row">
+            <div class="nm">براعم<small>7–8 سنوات</small></div>
+            <div class="track"><div class="fill" style="width:84%;background:var(--primary)"></div></div>
+            <div class="v">80</div>
+          </div>
+          <div class="bar-row">
+            <div class="nm">طلائع / همم<small>12–14 سنة</small></div>
+            <div class="track"><div class="fill" style="width:74%;background:var(--accent)"></div></div>
+            <div class="v">70</div>
+          </div>
+          <div class="bar-row">
+            <div class="nm">بذور<small>5–6 سنوات</small></div>
+            <div class="track"><div class="fill" style="width:58%;background:var(--gold)"></div></div>
+            <div class="v">55</div>
+          </div>
+          <div class="bar-row">
+            <div class="nm">قادة / سنابل<small>15–17 سنة</small></div>
+            <div class="track"><div class="fill" style="width:53%;background:var(--accent)"></div></div>
+            <div class="v">50</div>
+          </div>
+        </div>
+
+        <div class="panel-title" style="margin-top:var(--s7)"><i data-lucide="layers"></i> التوزيع على الباقات</div>
+        <div class="bars">
+          <div class="bar-row"><div class="nm">5 حصص<small>$450</small></div><div class="track"><div class="fill" style="width:100%;background:var(--primary)"></div></div><div class="v">130</div></div>
+          <div class="bar-row"><div class="nm">4 حصص<small>$325</small></div><div class="track"><div class="fill" style="width:88%;background:var(--primary)"></div></div><div class="v">115</div></div>
+          <div class="bar-row"><div class="nm">3 حصص<small>$225</small></div><div class="track"><div class="fill" style="width:50%;background:var(--gold)"></div></div><div class="v">65</div></div>
+          <div class="bar-row"><div class="nm">حصتان<small>$125</small></div><div class="track"><div class="fill" style="width:31%;background:var(--gold)"></div></div><div class="v">40</div></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel-title"><i data-lucide="globe"></i> التوزيع حسب الفئة السعرية للدول</div>
+        <table class="tier-table">
+          <thead><tr><th>الفئة</th><th>الاشتراك</th><th>المستهدف</th></tr></thead>
+          <tbody>
+            <tr><td class="tn">أ · دخل مرتفع<small style="color:var(--ink-faint);font-weight:400">الخليج، الغرب</small></td><td class="price">$500</td><td>90</td></tr>
+            <tr><td class="tn">ب · دخل متوسط<small style="color:var(--ink-faint);font-weight:400">تركيا، المغرب…</small></td><td class="price">$300</td><td>120</td></tr>
+            <tr><td class="tn">ج · دخل منخفض<small style="color:var(--ink-faint);font-weight:400">مصر، اليمن…</small></td><td class="price">$100</td><td>100</td></tr>
+            <tr><td class="tn">د · منح الحرب<small style="color:var(--ink-faint);font-weight:400">غزة، السودان</small></td><td class="price">مجاني</td><td>40</td></tr>
+          </tbody>
+        </table>
+        <p class="tier-foot">المرجع: معدّل مدارج 230 طالبًا بإيراد $79.5K. الهدف رفع الإيراد إلى ~$115K مع الحفاظ على متوسط ≥ $325/طالب وعدم تجاوز 40 منحة.</p>
+
+        <div class="panel-title" style="margin-top:var(--s6)"><i data-lucide="trending-up"></i> الإسقاط المالي</div>
+        <table class="tier-table">
+          <tbody>
+            <tr><td class="tn">إجمالي الإيراد</td><td class="price" colspan="2" style="text-align:left">~$115,500</td></tr>
+            <tr><td class="tn">تكلفة المعلمين (20 شعبة)</td><td colspan="2" style="text-align:left">$18,000</td></tr>
+            <tr><td class="tn">التسويق</td><td colspan="2" style="text-align:left">$12,000</td></tr>
+            <tr><td class="tn">إداريون + تشغيل</td><td colspan="2" style="text-align:left">$15,000</td></tr>
+            <tr><td class="tn" style="color:var(--accent)">الصافي المستهدف</td><td class="price" colspan="2" style="text-align:left">~$70,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="lead-line wrap" style="border:none;height:1px">
+
+<!-- ===== 3. OPERATIONS ===== -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">٣</div>
+      <div>
+        <h2>الاحتياجات التشغيلية</h2>
+        <p>البنية البشرية والتقنية اللازمة لتشغيل الدفعة بثبات</p>
+      </div>
+    </div>
+    <div class="ops">
+      <div class="op">
+        <div class="icon"><i data-lucide="graduation-cap"></i></div>
+        <h4>الكادر التعليمي</h4>
+        <ul>
+          <li>20–24 معلمًا (معلم لكل شعبة)</li>
+          <li>تكلفة الشعبة المكتملة $900/فصل</li>
+          <li>اجتماع استعدادي قبل الانطلاق</li>
+          <li>معلمو حلقات الحفظ بالتناوب</li>
+        </ul>
+        <div class="tag">رأس مال الشعبة ~$1,400</div>
+      </div>
+      <div class="op">
+        <div class="icon"><i data-lucide="headset"></i></div>
+        <h4>فريق التواصل والتسجيل</h4>
+        <ul>
+          <li>توسعة الفريق إلى 6–7 (فاطمة، رغد، ندى، مريم، ملك، حبيبة)</li>
+          <li>سدّ فجوة «عملاء بلا مسؤول تواصل»</li>
+          <li>توزيع المناوبات على مدار اليوم</li>
+          <li>هدف رفع الإغلاق من 33% إلى 40%+</li>
+        </ul>
+        <div class="tag">CRM موحّد للمتابعة</div>
+      </div>
+      <div class="op">
+        <div class="icon"><i data-lucide="server"></i></div>
+        <h4>المنصة والتقنية</h4>
+        <ul>
+          <li>المنصة التعليمية + حساب ولي الأمر</li>
+          <li>بوت الاستفسارات @JeelQbot</li>
+          <li>صفحة هبوط مخصصة للدفعة</li>
+          <li>حلّ حظر التلغرام وتفعيل واتساب الأعمال</li>
+        </ul>
+        <div class="tag">نموذج تسجيل واحد موحّد</div>
+      </div>
+      <div class="op">
+        <div class="icon"><i data-lucide="credit-card"></i></div>
+        <h4>المدفوعات والوكلاء</h4>
+        <ul>
+          <li>فيزا/ماستر + Stripe + المنصة</li>
+          <li>شبكة وكلاء: سوري، مصري، سوداني، يمني، جزائري</li>
+          <li>أنظمة التقسيط والدين المؤجل</li>
+          <li>متابعة الفواتير وتأكيد كل دفعة</li>
+        </ul>
+        <div class="tag">توثيق التعهدات قبل الدخول</div>
+      </div>
+      <div class="op">
+        <div class="icon"><i data-lucide="clipboard-check"></i></div>
+        <h4>الإلتزامات والوثائق</h4>
+        <ul>
+          <li>توقيع الشروط والأحكام لكل طالب</li>
+          <li>تعهد السداد للمقسّط والدين المؤجل</li>
+          <li>تعهد الالتزام لطلاب المنح</li>
+          <li>لا يدخل طالب الشعبة قبل اكتمال وثائقه</li>
+        </ul>
+        <div class="tag">قواعد فتح الشعب مفعّلة</div>
+      </div>
+      <div class="op">
+        <div class="icon"><i data-lucide="gift"></i></div>
+        <h4>المحفّزات والجوائز</h4>
+        <ul>
+          <li>تسجيل مبكر بخصم 50%</li>
+          <li>خصم 10% للإخوة وحفّاظ القرآن</li>
+          <li>7–10 جوائز عينية للحملة</li>
+          <li>جهاز كِندل لمن يسجّل 10 طلاب</li>
+        </ul>
+        <div class="tag">ميزانية الجوائز ~$250</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="lead-line wrap" style="border:none;height:1px">
+
+<!-- ===== 4. MEDIA ===== -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">٤</div>
+      <div>
+        <h2>العمليات الإعلامية</h2>
+        <p>خطة الإطلاق · الهوية البصرية · بوستر الإعلان · حملات الاستقطاب</p>
+      </div>
+    </div>
+
+    <div class="media-grid">
+      <div>
+        <div class="panel-title"><i data-lucide="calendar-clock"></i> خطة الإطلاق على 5 مراحل</div>
+        <div class="timeline">
+          <div class="tl done">
+            <div class="wk">الأسبوعان 1–2 · تهيئة</div>
+            <div class="ph">التثبيت وبناء المحتوى</div>
+            <div class="ds">تثبيت الطلاب الحاليين بالفعاليات، تجهيز التصاميم والفيديوهات، شراكات الدعاة.</div>
+          </div>
+          <div class="tl">
+            <div class="wk">الأسبوعان 3–4 · تمهيد</div>
+            <div class="ph">الوعي بأهمية المحاضن</div>
+            <div class="ds">سلسلة «الأكاديمية من الداخل»، بودكاست جيل، تجارب أولياء الأمور وإزالة الخوف.</div>
+          </div>
+          <div class="tl">
+            <div class="wk">الأسبوع 5 · إطلاق</div>
+            <div class="ph">فتح التسجيل + الملتقى</div>
+            <div class="ds">ملتقى هوية الجيل والمسابقة، إطلاق صفحة الهبوط رسميًا، تفعيل التسجيل المبكر.</div>
+          </div>
+          <div class="tl">
+            <div class="wk">الأسبوعان 6–7 · ذروة</div>
+            <div class="ph">الحملة الممولة والتزكيات</div>
+            <div class="ds">حملة فيسبوك/انستغرام، رسائل واتساب الجماعية، مقاطع طلاب النخبة، الحفل الختامي.</div>
+          </div>
+          <div class="tl">
+            <div class="wk">الأسبوع 8 · إغلاق</div>
+            <div class="ph">الاستدراكي وبدء الفصل</div>
+            <div class="ds">تسجيل استدراكي 3 أيام، اجتماع المعلمين، اللقاء الافتتاحي، انطلاق الدوام.</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel-title"><i data-lucide="image"></i> مفهوم بوستر الإعلان</div>
+        <div class="poster">
+          <span class="badge">تسجيل مبكر −50%</span>
+          <div class="pt">أكاديمية هوية الجيل · الدفعة الثامنة</div>
+          <div class="pname serif">ذُرى</div>
+          <div class="pslo serif">من المَدارج إلى الذُّرى</div>
+          <div class="pfoot">
+            <span>التسجيل عبر @JeelQbot</span>
+            <span>أونلاين · 5–17 سنة</span>
+          </div>
+        </div>
+        <p class="poster-cap">خلفية خضراء عميقة + قمة ذهبية + خط الثلث، مع شارة الخصم المبكر كنقطة جذب.</p>
+      </div>
+    </div>
+
+    <!-- identity -->
+    <div class="identity">
+      <div class="panel-title"><i data-lucide="palette"></i> الهوية البصرية للدفعة</div>
+      <div class="swatches">
+        <div class="sw" style="background:oklch(0.30 0.05 167);color:#fff">أخضر عميق<small>اللون الأساسي</small></div>
+        <div class="sw" style="background:oklch(0.40 0.062 167);color:#fff">أخضر الجيل<small>أساسي ثانوي</small></div>
+        <div class="sw" style="background:oklch(0.555 0.142 44);color:#fff">طيني<small>لون التحفيز</small></div>
+        <div class="sw" style="background:oklch(0.74 0.105 82);color:oklch(0.25 0.03 80)">ذهبي<small>القمم والإبراز</small></div>
+        <div class="sw" style="background:oklch(0.945 0.018 84);color:var(--ink);border:1px solid var(--line)">رَقّي<small>الخلفيات</small></div>
+      </div>
+      <p class="tier-foot" style="margin-top:var(--s4)">الخطوط: «أميري» بخط الثلث للعناوين الكبرى لإيحاء الأصالة العلمية، و«IBM Plex Sans Arabic» للنصوص لوضوحٍ حديث. النبرة البصرية: مخطوطٌ معاصر يجمع التراث بالاحتراف، بعيدًا عن القوالب المكررة.</p>
+    </div>
+
+    <!-- channels + budget -->
+    <div class="channels">
+      <div class="panel-title"><i data-lucide="megaphone"></i> قنوات الاستقطاب والتكاليف</div>
+      <div class="ch-grid">
+        <div class="ch"><div class="cn">حملة فيسبوك + انستغرام<small>ممولة · وصول 500K+</small></div><div class="cc">$1,000</div></div>
+        <div class="ch"><div class="cn">مميّز تليغرام<small>قنوات المؤسسة</small></div><div class="cc">$160</div></div>
+        <div class="ch"><div class="cn">رسائل واتساب الجماعية<small>+5,000 رسالة</small></div><div class="cc">$110</div></div>
+        <div class="ch"><div class="cn">الجوائز العينية<small>7–10 جوائز</small></div><div class="cc">$250</div></div>
+        <div class="ch"><div class="cn">الفيديوهات<small>5 مقاطع</small></div><div class="cc">$40–50</div></div>
+        <div class="ch"><div class="cn">التصاميم<small>بوسترات وحالات</small></div><div class="cc">$40–60</div></div>
+        <div class="ch"><div class="cn">اللقاءات والملتقيات<small>8–10 لقاء</small></div><div class="cc">$40</div></div>
+        <div class="ch"><div class="cn">شراكة الدعاة + التزكيات<small>قناة د. إياد قنيبي وغيرها</small></div><div class="cc">عضوي</div></div>
+      </div>
+      <div class="budget-note">
+        <div class="bn">إجمالي ميزانية التسويق <b>$12,000</b></div>
+        <div>التوزيع: إعلانات 50% · إنتاج محتوى 35% · إدارة الحملة 15%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 5. ROADMAP 1000 ===== -->
+<section class="road">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">٥</div>
+      <div>
+        <h2>خارطة النهوض: 1000 طالب في 2027</h2>
+        <p>من ~230 طالبًا في الدفعة الواحدة إلى ألفِ طالبٍ نشط بنهاية 2027</p>
+      </div>
+    </div>
+
+    <div class="growth">
+      <div class="gcard"><div class="gp">اليوم</div><div class="gn">~230</div><div class="gl">طالب في دفعة مدارج (7)</div></div>
+      <div class="gcard"><div class="gp">دفعة ذُرى (8)</div><div class="gn">350</div><div class="gl">+ تثبيت الحاليين = ~520 نشط</div></div>
+      <div class="gcard"><div class="gp">هدف 2027</div><div class="gn">1,000</div><div class="gl">عبر 3 فصول/سنة + استبقاء عالٍ</div></div>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pi"><i data-lucide="repeat"></i></div>
+        <div><h4>الاستبقاء قبل الاستقطاب</h4><p>تقليل المنسحبين عبر فعاليات التثبيت ومتابعة أولياء الأمور؛ كل طالب يبقى = نصف طالب جديد توفّره الحملة.</p></div>
+      </div>
+      <div class="pillar">
+        <div class="pi"><i data-lucide="share-2"></i></div>
+        <div><h4>برنامج «سفراء جيل»</h4><p>تحويل أولياء الأمور والطلاب المتميزين إلى قناة إحالة منظّمة بمكافآت (جهاز كِندل، خصومات)، فالإحالة أكبر مصادر التسجيل في البيانات.</p></div>
+      </div>
+      <div class="pillar">
+        <div class="pi"><i data-lucide="school"></i></div>
+        <div><h4>توسيع المنتجات</h4><p>إطلاق «مدرسة جيل الدولية» والتعلّم الحر والخصوصي وبرامج الأمهات؛ مصادر دخل وأبواب دخول جديدة للقمع التسويقي.</p></div>
+      </div>
+      <div class="pillar">
+        <div class="pi"><i data-lucide="filter"></i></div>
+        <div><h4>رفع كفاءة التحويل</h4><p>من إغلاق 33% إلى 40%+ عبر ردود محفوظة محسّنة، معالجة الاعتراضات المالية بسرعة، وسدّ فجوة العملاء بلا مسؤول.</p></div>
+      </div>
+      <div class="pillar">
+        <div class="pi"><i data-lucide="podcast"></i></div>
+        <div><h4>محرك المحتوى الدائم</h4><p>بودكاست جيل، مقاطع النخبة، والتعاون مع الدعاة كقناة عضوية مستمرة لا موسمية، تغذّي كل دفعة بقاعدة جمهور جاهزة.</p></div>
+      </div>
+      <div class="pillar">
+        <div class="pi"><i data-lucide="map-pin"></i></div>
+        <div><h4>التوسّع الجغرافي والدفع</h4><p>توسيع شبكة الوكلاء الإقليميين لإزالة حاجز فرق العملة، وفتح أسواق جديدة (إندونيسيا، أفريقيا) ظهرت بوادرها في التسجيلات.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="serif">ذُرى · الدفعة الثامنة</span> — مخطط استراتيجي مبني على بيانات دفعتي نهج (6) ومدارج (7).
+  </div>
+</footer>
+
+<script>
+  if (window.lucide) lucide.createIcons();
+</script>
+</body>
+</html>
